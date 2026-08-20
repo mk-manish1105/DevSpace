@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ds-bg: #0a0a0a;
+  --color-ds-surface: #141414;
+  --color-ds-surface-2: #1e1e1e;
+  --color-ds-border: #2b2b2b;
+  --color-ds-text: #fafafa;
+  --color-ds-muted: #999999;
+  --color-ds-red: #ef4444;
+
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0a;
+}
+
+@keyframes ds-caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.ds-caret {
+  animation: ds-caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes ds-cursor-move-1 {
+  0%, 18% { transform: translateY(0); }
+  25%, 43% { transform: translateY(32px); }
+  50%, 68% { transform: translateY(64px); }
+  75%, 93% { transform: translateY(96px); }
+  100% { transform: translateY(0); }
+}
+@keyframes ds-cursor-move-2 {
+  0%, 15% { transform: translateY(96px); }
+  30%, 48% { transform: translateY(64px); }
+  55%, 73% { transform: translateY(0); }
+  80%, 98% { transform: translateY(32px); }
+  100% { transform: translateY(96px); }
+}
+.ds-cursor-1 { animation: ds-cursor-move-1 8s ease-in-out infinite; }
+.ds-cursor-2 { animation: ds-cursor-move-2 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-cursor-1, .ds-cursor-2, .ds-caret {
+    animation: none !important;
+  }
+}
